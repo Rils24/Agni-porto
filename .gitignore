@@ -1,0 +1,15 @@
+# Dependencies & build
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Checker & editor temp
+.taste-skill/
+.DS_Store
+*.log
+*.tsbuildinfo
+
