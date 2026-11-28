@@ -94,15 +94,23 @@ create policy "Public insert messages" on public.messages for insert with check 
 --   using (auth.jwt() ->> 'email' = 'email-pemilik@domain.com');
 
 -- Seed data awal dari CV Agni I'lmi Anaya
-insert into public.profile (full_name, headline, summary, location, photo_url, cv_url)
+insert into public.profile (full_name, headline, summary, email, linkedin_url, location, photo_url, cv_url)
 select
   'Agni I''lmi Anaya',
   'Data Analyst dan UI/UX Designer',
   'Lulusan S1 Sistem Informasi UIN Imam Bonjol Padang dengan IPK 3,74. Berpengalaman mengolah 6.323 transaksi penjualan menggunakan Python, membangun visualisasi di Matplotlib dan Looker Studio, serta merancang antarmuka web di Figma.',
+  'agniilmi1712@gmail.com',
+  'https://www.linkedin.com/in/agniilmianaya',
   'Jorong Bukit Kili, Koto Baru, Kab. Solok',
   '/media/agni-profile.jpg',
   '/cv/CV-Agni-Ilmi-Anaya.pdf'
 where not exists (select 1 from public.profile);
+
+-- Perbarui email & LinkedIn bila baris profile sudah dibuat sebelumnya
+update public.profile
+set
+  email = coalesce(email, 'agniilmi1712@gmail.com'),
+  linkedin_url = coalesce(linkedin_url, 'https://www.linkedin.com/in/agniilmianaya');
 
 insert into public.experiences (company, location, role, start_date, end_date, description, sort_order)
 select * from (values

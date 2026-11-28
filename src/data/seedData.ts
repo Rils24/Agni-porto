@@ -7,9 +7,9 @@ export const initialPortfolioData: PortfolioData = {
     headline: 'Data Analyst dan UI/UX Designer di Padang',
     summary:
       'Lulusan S1 Sistem Informasi UIN Imam Bonjol Padang dengan IPK 3,74. Berpengalaman mengolah 6.323 transaksi penjualan dengan Python, menyusun visualisasi di Matplotlib dan Looker Studio, serta merancang antarmuka web di Figma.',
-    email: null,
+    email: 'agniilmi1712@gmail.com',
     phone: null,
-    linkedin_url: null,
+    linkedin_url: 'https://www.linkedin.com/in/agniilmianaya',
     location: 'Jorong Bukit Kili, Koto Baru, Kab. Solok',
     photo_url: '/media/agni-profile.jpg',
     cv_url: '/cv/CV-Agni-Ilmi-Anaya.pdf',

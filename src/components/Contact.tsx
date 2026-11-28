@@ -125,35 +125,15 @@ export function ContactSection({ profile }: ContactProps) {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="contact-list">
-              <div className="contact-item">
-                <span className="contact-item__icon" aria-hidden="true">
-                  <MapPin size={20} />
-                </span>
-                <div>
-                  <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>Lokasi</span>
-                  <strong>{profile.location}</strong>
-                </div>
-              </div>
-
-              <a className="contact-item" href={profile.cv_url} download>
-                <span className="contact-item__icon" aria-hidden="true">
-                  <Download size={20} />
-                </span>
-                <div>
-                  <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                    Ringkasan CV ATS
-                  </span>
-                  <strong>Unduh CV Agni I&apos;lmi Anaya (PDF)</strong>
-                </div>
-              </a>
-
               {profile.email && (
                 <a className="contact-item" href={`mailto:${profile.email}`}>
                   <span className="contact-item__icon" aria-hidden="true">
                     <Mail size={20} />
                   </span>
                   <div>
-                    <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>Email</span>
+                    <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                      Email Langsung
+                    </span>
                     <strong>{profile.email}</strong>
                   </div>
                 </a>
@@ -168,10 +148,32 @@ export function ContactSection({ profile }: ContactProps) {
                     <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                       LinkedIn
                     </span>
-                    <strong>Buka profil LinkedIn</strong>
+                    <strong>linkedin.com/in/agniilmianaya</strong>
                   </div>
                 </a>
               )}
+
+              <a className="contact-item" href={profile.cv_url} download>
+                <span className="contact-item__icon" aria-hidden="true">
+                  <Download size={20} />
+                </span>
+                <div>
+                  <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                    Ringkasan CV ATS
+                  </span>
+                  <strong>Unduh CV Agni I&apos;lmi Anaya (PDF)</strong>
+                </div>
+              </a>
+
+              <div className="contact-item">
+                <span className="contact-item__icon" aria-hidden="true">
+                  <MapPin size={20} />
+                </span>
+                <div>
+                  <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-muted)' }}>Lokasi</span>
+                  <strong>{profile.location}</strong>
+                </div>
+              </div>
             </div>
           </motion.div>
 

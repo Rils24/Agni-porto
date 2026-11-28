@@ -41,6 +41,12 @@ export function Footer({ profile }: FooterProps) {
               <a href="#proyek">Proyek</a>
               <a href="#pendidikan">Pendidikan</a>
               <a href="#kontak">Kontak</a>
+              {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
+              {profile.linkedin_url && (
+                <a href={profile.linkedin_url} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              )}
             </nav>
           </div>
 

@@ -60,6 +60,8 @@ export function usePortfolioData(): PortfolioData {
           ? {
               ...prev.profile,
               ...profileRes.data,
+              email: profileRes.data.email || prev.profile.email,
+              linkedin_url: profileRes.data.linkedin_url || prev.profile.linkedin_url,
               photo_url: profileRes.data.photo_url || prev.profile.photo_url,
               cv_url: profileRes.data.cv_url || prev.profile.cv_url,
             }
