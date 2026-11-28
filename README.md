@@ -29,3 +29,4 @@ Jalankan isi [supabase/schema.sql](supabase/schema.sql) di **Supabase SQL Editor
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 3. Deploy — file `vercel.json` sudah menyiapkan rewrite SPA otomatis.
+
