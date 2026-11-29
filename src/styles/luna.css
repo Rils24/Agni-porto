@@ -1076,21 +1076,104 @@ button {
   box-shadow: 0 6px 20px rgba(38, 101, 140, 0.35);
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.skills-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.skills-toolbar .filter-tabs {
+  margin-bottom: 0;
+}
+
+.skills-marquee {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
-@media (max-width: 1024px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.skills-marquee__viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.skills-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: skillsMarqueeLeft var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee__track--reverse {
+  animation-name: skillsMarqueeRight;
+}
+
+.skills-marquee__viewport:hover .skills-marquee__track,
+.skills-marquee__viewport:focus-within .skills-marquee__track,
+.skills-marquee__viewport.is-paused .skills-marquee__track {
+  animation-play-state: paused;
+}
+
+.skills-marquee__group {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.skill-card--marquee {
+  min-width: 248px;
+  max-width: 290px;
+  flex: none;
+}
+
+.skills-row-static {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 6px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--luna-500) transparent;
+}
+
+@keyframes skillsMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - 8px), 0, 0);
   }
 }
 
-@media (max-width: 680px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@keyframes skillsMarqueeRight {
+  0% {
+    transform: translate3d(calc(-50% - 8px), 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee__viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .skills-marquee__track {
+    animation: none;
+  }
+
+  .skills-marquee__group[aria-hidden='true'] {
+    display: none;
   }
 }
 
