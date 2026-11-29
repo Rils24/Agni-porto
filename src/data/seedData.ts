@@ -10,7 +10,7 @@ export const initialPortfolioData: PortfolioData = {
     email: 'agniilmi1712@gmail.com',
     phone: null,
     linkedin_url: 'https://www.linkedin.com/in/agniilmianaya',
-    location: 'Jorong Bukit Kili, Koto Baru, Kab. Solok',
+    location: 'Padang, Sumatera Barat',
     photo_url: '/media/agni-profile.jpg',
     cv_url: '/cv/CV-Agni-Ilmi-Anaya.pdf',
   },
